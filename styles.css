@@ -350,7 +350,7 @@ p { margin: 0; }
 .cover-people {
   display: grid;
   grid-template-columns: repeat(3, max-content);
-  column-gap: 64px;
+  column-gap: 36px;
   row-gap: 6px;
   align-items: start;
   margin-top: 96px;
@@ -1221,53 +1221,67 @@ p { margin: 0; }
 
 /* ---------- Closing ---------- */
 
+/* 結尾頁延續內頁的白底與字體層級，只留一個藍色重點 */
 .slide.closing {
-  padding: 0;
-  display: block;
-  color: #fff;
-  background: linear-gradient(135deg, #081A38 0%, #0B2A5B 52%, #0B4FC4 100%);
+  display: flex;
+  flex-direction: column;
+  padding: 42px 72px 52px;
+  color: var(--ink);
+  background: var(--paper);
 }
 
 .closing-content {
-  position: absolute;
-  left: 84px;
-  top: 168px;
-  max-width: 800px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 56px;
+  margin: auto 0;
+}
+
+.closing-text { max-width: 720px; }
+
+/* 與封面同一顆向量 logo，結尾頁當作收束的書擋 */
+.closing-logo {
+  display: block;
+  flex: 0 0 auto;
+  width: 288px;
+  height: auto;
 }
 
 .closing-kicker {
   font-size: 19px;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  color: rgba(255, 255, 255, 0.72);
+  letter-spacing: 0.12em;
+  color: var(--faint);
 }
 
 .closing-title {
-  margin: 26px 0 0;
+  margin: 22px 0 0;
   font-family: var(--font-num);
   font-size: 96px;
   line-height: 1;
   font-weight: 800;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
+  color: var(--ink);
 }
 
 .closing-sub {
-  margin-top: 18px;
-  font-size: 40px;
+  margin-top: 14px;
+  font-size: 34px;
   font-weight: 700;
-  color: #fff;
+  color: var(--blue);
 }
 
 .closing-meta {
-  margin-top: 34px;
-  font-size: 24px;
-  color: rgba(255, 255, 255, 0.86);
+  margin-top: 44px;
+  font-size: 22px;
+  color: var(--body);
 }
 
 .closing-date {
-  margin-top: 10px;
-  font-size: 20px;
-  color: rgba(255, 255, 255, 0.6);
+  margin-top: 8px;
+  font-size: 17px;
+  color: var(--faint);
 }
 
 /* ---------- HUD & wave progress ---------- */
@@ -1819,7 +1833,7 @@ p { margin: 0; }
     grid-template-columns: 60% 40%;
   }
 
-  .slide.closing { display: block !important; }
+  .slide.closing { display: flex !important; }
 
   .slide:last-child { page-break-after: auto; break-after: auto; }
 }
