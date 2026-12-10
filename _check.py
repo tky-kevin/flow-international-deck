@@ -37,7 +37,7 @@ async def main():
                   bad.push({tag: el.tagName, cls: el.className.toString().slice(0,28), bottom: +bottom.toFixed(0), right: +right.toFixed(0), txt: txt.slice(0,18)});
                 }
               });
-              const cards = s.querySelectorAll('.finding-card, .rec-card, .flow-step, .mini-card, .org-card, .swot-card, .strategy-card, .risk-item, .tension-card, .panel, .philosophy-item');
+              const cards = s.querySelectorAll('.flow-step, .step, .finding, .rec, .swot-col, .risk-row, .fact, .belief, .strategy, .balance-col, .outline-item');
               cards.forEach(card => {
                 const cr = card.getBoundingClientRect();
                 card.querySelectorAll('*').forEach(el => {
