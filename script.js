@@ -171,20 +171,24 @@
 
   function show(index, opts) {
     const options = opts || {};
-    current = Math.max(0, Math.min(total - 1, index));
+    const target = Math.max(0, Math.min(total - 1, index));
+    const dir = target > current ? 1 : target < current ? -1 : 0;
+    current = target;
 
     slides.forEach((slide, i) => {
       slide.classList.toggle("active", i === current);
       slide.setAttribute("aria-hidden", i === current ? "false" : "true");
     });
 
+    if (dir) document.body.classList.toggle("is-back", dir < 0);
+
     hudCount.textContent = String(current + 1).padStart(2, "0") + " / " + String(total).padStart(2, "0");
     const progress = total > 1 ? current / (total - 1) : 1;
     waveFill.style.width = progress * 100 + "%";
     waveFill.classList.toggle("is-complete", current === total - 1);
 
-    if (backdrop && hasRendered) {
-      bgX += 56;
+    if (backdrop && hasRendered && dir) {
+      bgX += 56 * dir;
       backdrop.style.setProperty("--bg-x", bgX + "px");
     }
     hasRendered = true;
