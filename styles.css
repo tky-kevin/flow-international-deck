@@ -292,19 +292,20 @@ p { margin: 0; }
 }
 
 .cover-members {
-  display: flex;
-  gap: 18px;
+  display: grid;
+  grid-template-columns: 1fr;
+  row-gap: 5px;
+  align-items: start;
   margin-top: 20px;
 }
 
 .cover-members .meta-label {
-  flex: 0 0 auto;
   white-space: nowrap;
 }
 
 .cover-members ul {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, max-content);
   gap: 6px 20px;
   margin: 0;
   padding: 0;
@@ -346,6 +347,7 @@ p { margin: 0; }
   display: block;
   width: min(76%, 400px);
   height: auto;
+  transform: translateX(-48px);
 }
 
 /* ---------- Outline ---------- */
