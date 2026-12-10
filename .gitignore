@@ -14,3 +14,6 @@ pptx_dump.txt
 
 # Python
 __pycache__/
+
+# 課程原始範本與其他 Office 檔
+*.pptx

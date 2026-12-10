@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="若水國際 FLOW">
+  <rect width="64" height="64" rx="14" fill="#0B1F3A"/>
+  <path d="M0 40C8 34 16 34 24 40C32 46 40 46 48 40C56 34 64 34 64 40V64H0Z" fill="#37C6D9" opacity="0.9"/>
+  <path d="M0 48C8 42 16 42 24 48C32 54 40 54 48 48C56 42 64 42 64 48V64H0Z" fill="#1668E3"/>
+  <circle cx="26" cy="26" r="10" fill="none" stroke="#7FD8FF" stroke-width="5"/>
+</svg>
