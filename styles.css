@@ -346,10 +346,21 @@ p { margin: 0; }
   color: var(--body);
 }
 
-.cover-meta {
-  display: flex;
-  gap: 64px;
+/* 指導老師、組長與組員共用同一組欄位，第二欄與第三欄因此完全對齊 */
+.cover-people {
+  display: grid;
+  grid-template-columns: repeat(3, max-content);
+  column-gap: 64px;
+  row-gap: 6px;
+  align-items: start;
   margin-top: 96px;
+}
+
+.cover-people .meta-label { white-space: nowrap; }
+
+.cover-people-label {
+  grid-column: 1 / -1;
+  margin-top: 14px;
 }
 
 .meta-label {
@@ -376,22 +387,9 @@ p { margin: 0; }
   letter-spacing: 0.02em;
 }
 
+/* 清單本身不佔格子，成員直接排進上面的三欄 */
 .cover-members {
-  display: grid;
-  grid-template-columns: 1fr;
-  row-gap: 5px;
-  align-items: start;
-  margin-top: 20px;
-}
-
-.cover-members .meta-label {
-  white-space: nowrap;
-}
-
-.cover-members ul {
-  display: grid;
-  grid-template-columns: repeat(3, max-content);
-  gap: 6px 20px;
+  display: contents;
   margin: 0;
   padding: 0;
   list-style: none;
