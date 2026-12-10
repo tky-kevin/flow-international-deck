@@ -13,7 +13,7 @@
   const prevBtn = document.getElementById("prevBtn");
   const nextBtn = document.getElementById("nextBtn");
   const hudCount = document.getElementById("hudCount");
-  const progressBar = document.getElementById("progressBar");
+  const waveFill = document.getElementById("waveFill");
   const overview = document.getElementById("overview");
   const overviewGrid = document.getElementById("overviewGrid");
   const overviewBtn = document.getElementById("overviewBtn");
@@ -155,9 +155,11 @@
     const vv = window.visualViewport;
     const w = vv ? vv.width : window.innerWidth;
     const h = vv ? vv.height : window.innerHeight;
-    const margin = Math.max(14, Math.min(44, Math.min(w, h) * 0.035));
+    const waveH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--wave-h")) || 64;
+    const usableH = Math.max(160, h - waveH);
+    const margin = Math.max(14, Math.min(44, Math.min(w, usableH) * 0.035));
     const availW = Math.max(1, w - margin * 2);
-    const availH = Math.max(1, h - margin * 2);
+    const availH = Math.max(1, h - waveH - margin * 2);
     const scale = Math.min(availW / 1280, availH / 720);
     stage.style.transform = "scale(" + scale + ")";
   }
@@ -174,7 +176,9 @@
     });
 
     hudCount.textContent = String(current + 1).padStart(2, "0") + " / " + String(total).padStart(2, "0");
-    progressBar.style.width = ((current + 1) / total) * 100 + "%";
+    const progress = total > 1 ? current / (total - 1) : 1;
+    waveFill.style.width = progress * 100 + "%";
+    waveFill.classList.toggle("is-complete", current === total - 1);
 
     if (!options.silentHash) {
       const slide = slides[current];

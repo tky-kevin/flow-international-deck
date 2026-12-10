@@ -10,8 +10,6 @@
 <body>
 <div class="app" id="app">
 
-  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
-
   <main class="stage-wrap" id="stageWrap" tabindex="-1">
     <div class="stage" id="stage">
 
@@ -670,6 +668,45 @@
 
     </div>
   </main>
+
+  <div class="wavebar" aria-hidden="true">
+    <svg class="wave-track" viewBox="0 0 2880 64" preserveAspectRatio="none">
+      <path d="M0 26C120 8 240 8 360 26C480 44 600 44 720 26C840 8 960 8 1080 26C1200 44 1320 44 1440 26C1560 8 1680 8 1800 26C1920 44 2040 44 2160 26C2280 8 2400 8 2520 26C2640 44 2760 44 2880 26V64H0Z"/>
+    </svg>
+    <div class="wave-fill" id="waveFill">
+      <svg class="wave-front" viewBox="0 0 2880 64" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="waveTone" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#C6E7FA"/>
+            <stop offset="0.55" stop-color="#A9D5F3"/>
+            <stop offset="1" stop-color="#93C4EC"/>
+          </linearGradient>
+        </defs>
+        <path fill="url(#waveTone)" d="M0 26C120 12 240 12 360 26C480 40 600 40 720 26C840 12 960 12 1080 26C1200 40 1320 40 1440 26C1560 12 1680 12 1800 26C1920 40 2040 40 2160 26C2280 12 2400 12 2520 26C2640 40 2760 40 2880 26V64H0Z"/>
+        <path fill="none" stroke="#6FAFDF" stroke-opacity="0.38" stroke-width="8" d="M0 26C120 12 240 12 360 26C480 40 600 40 720 26C840 12 960 12 1080 26C1200 40 1320 40 1440 26C1560 12 1680 12 1800 26C1920 40 2040 40 2160 26C2280 12 2400 12 2520 26C2640 40 2760 40 2880 26"/>
+        <path fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" d="M0 26C120 12 240 12 360 26C480 40 600 40 720 26C840 12 960 12 1080 26C1200 40 1320 40 1440 26C1560 12 1680 12 1800 26C1920 40 2040 40 2160 26C2280 12 2400 12 2520 26C2640 40 2760 40 2880 26"/>
+        <path fill="none" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1.6" stroke-linecap="round" d="M0 34C120 16 240 16 360 34C480 50 600 50 720 34C840 16 960 16 1080 34C1200 50 1320 50 1440 34C1560 16 1680 16 1800 34C1920 50 2040 50 2160 34C2280 16 2400 16 2520 34C2640 50 2760 50 2880 34"/>
+        <g class="foam-bubbles" fill="#FFFFFF" fill-opacity="0.92">
+            <circle cx="150" cy="20" r="2.2"/>
+            <circle cx="196" cy="20.5" r="1.6"/>
+            <circle cx="214" cy="24" r="1.1"/>
+            <circle cx="560" cy="40" r="1.3"/>
+            <circle cx="870" cy="20" r="2.2"/>
+            <circle cx="916" cy="20.5" r="1.6"/>
+            <circle cx="934" cy="24" r="1.1"/>
+            <circle cx="1280" cy="40" r="1.3"/>
+            <circle cx="1590" cy="20" r="2.2"/>
+            <circle cx="1636" cy="20.5" r="1.6"/>
+            <circle cx="1654" cy="24" r="1.1"/>
+            <circle cx="2000" cy="40" r="1.3"/>
+            <circle cx="2310" cy="20" r="2.2"/>
+            <circle cx="2356" cy="20.5" r="1.6"/>
+            <circle cx="2374" cy="24" r="1.1"/>
+            <circle cx="2720" cy="40" r="1.3"/>
+        </g>
+      </svg>
+    </div>
+  </div>
 
   <div class="hud" id="hud" aria-label="簡報控制">
     <button class="hud-btn" id="prevBtn" aria-label="上一頁" title="上一頁（←）">
