@@ -235,7 +235,7 @@ p { margin: 0; }
 }
 
 .cover-title {
-  margin: 30px 0 0;
+  margin: 56px 0 0;
   font-size: 56px;
   line-height: 1.16;
   font-weight: 800;
@@ -252,8 +252,10 @@ p { margin: 0; }
   color: var(--body);
 }
 
+.cover-subject { color: var(--blue); }
+
 .cover-sub {
-  margin-top: 18px;
+  margin-top: 22px;
   font-size: 25px;
   line-height: 1.5;
   color: var(--body);
@@ -262,7 +264,7 @@ p { margin: 0; }
 .cover-meta {
   display: flex;
   gap: 64px;
-  margin-top: 54px;
+  margin-top: 96px;
 }
 
 .meta-label {
@@ -337,53 +339,13 @@ p { margin: 0; }
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #fff;
-  background: linear-gradient(155deg, #0B3C8C 0%, #1668E3 58%, #2BA9DC 100%);
+  background: #fff;
 }
 
 .cover-logo {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-.glass-cover {
-  width: 132px;
-  height: 158px;
-  color: #fff;
-  opacity: 0.95;
-}
-
-.cover-wordmark {
-  margin-top: 34px;
-  font-family: var(--font-num);
-  font-size: 64px;
-  line-height: 1;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-}
-
-.cover-cn {
-  margin-top: 10px;
-  font-size: 26px;
-  font-weight: 600;
-  letter-spacing: 0.28em;
-}
-
-.cover-tagline {
-  margin-top: 18px;
-  font-size: 19px;
-  letter-spacing: 0.18em;
-  color: rgba(255, 255, 255, 0.8);
-}
-
-.cover-since {
-  margin-top: 22px;
-  font-family: var(--font-num);
-  font-size: 17px;
-  letter-spacing: 0.16em;
-  color: rgba(255, 255, 255, 0.65);
+  display: block;
+  width: min(76%, 400px);
+  height: auto;
 }
 
 /* ---------- Outline ---------- */
