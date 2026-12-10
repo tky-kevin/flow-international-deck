@@ -10,6 +10,8 @@
 <body>
 <div class="app" id="app">
 
+  <div class="backdrop" aria-hidden="true"></div>
+
   <main class="stage-wrap" id="stageWrap" tabindex="-1">
     <div class="stage" id="stage">
 
@@ -670,39 +672,39 @@
   </main>
 
   <div class="wavebar" aria-hidden="true">
-    <svg class="wave-track" viewBox="0 0 2880 64" preserveAspectRatio="none">
-      <path d="M0 26C120 8 240 8 360 26C480 44 600 44 720 26C840 8 960 8 1080 26C1200 44 1320 44 1440 26C1560 8 1680 8 1800 26C1920 44 2040 44 2160 26C2280 8 2400 8 2520 26C2640 44 2760 44 2880 26V64H0Z"/>
+    <svg class="wave-track" viewBox="0 0 2880 36" preserveAspectRatio="none">
+      <path d="M0 18C120 10 240 10 360 18C480 26 600 26 720 18C840 10 960 10 1080 18C1200 26 1320 26 1440 18C1560 10 1680 10 1800 18C1920 26 2040 26 2160 18C2280 10 2400 10 2520 18C2640 26 2760 26 2880 18V36H0Z"/>
     </svg>
     <div class="wave-fill" id="waveFill">
-      <svg class="wave-front" viewBox="0 0 2880 64" preserveAspectRatio="none">
+      <svg class="wave-front" viewBox="0 0 2880 36" preserveAspectRatio="none">
         <defs>
-          <linearGradient id="waveTone" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stop-color="#C6E7FA"/>
-            <stop offset="0.55" stop-color="#A9D5F3"/>
-            <stop offset="1" stop-color="#93C4EC"/>
+          <linearGradient id="waveTone" x1="0" y1="0" x2="0" y2="36" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#D6EBFB"/>
+            <stop offset="0.55" stop-color="#C0DFF7"/>
+            <stop offset="1" stop-color="#ABD0F1"/>
           </linearGradient>
         </defs>
-        <path fill="url(#waveTone)" d="M0 26C120 12 240 12 360 26C480 40 600 40 720 26C840 12 960 12 1080 26C1200 40 1320 40 1440 26C1560 12 1680 12 1800 26C1920 40 2040 40 2160 26C2280 12 2400 12 2520 26C2640 40 2760 40 2880 26V64H0Z"/>
-        <path fill="none" stroke="#6FAFDF" stroke-opacity="0.38" stroke-width="8" d="M0 26C120 12 240 12 360 26C480 40 600 40 720 26C840 12 960 12 1080 26C1200 40 1320 40 1440 26C1560 12 1680 12 1800 26C1920 40 2040 40 2160 26C2280 12 2400 12 2520 26C2640 40 2760 40 2880 26"/>
-        <path fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" d="M0 26C120 12 240 12 360 26C480 40 600 40 720 26C840 12 960 12 1080 26C1200 40 1320 40 1440 26C1560 12 1680 12 1800 26C1920 40 2040 40 2160 26C2280 12 2400 12 2520 26C2640 40 2760 40 2880 26"/>
-        <path fill="none" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1.6" stroke-linecap="round" d="M0 34C120 16 240 16 360 34C480 50 600 50 720 34C840 16 960 16 1080 34C1200 50 1320 50 1440 34C1560 16 1680 16 1800 34C1920 50 2040 50 2160 34C2280 16 2400 16 2520 34C2640 50 2760 50 2880 34"/>
-        <g class="foam-bubbles" fill="#FFFFFF" fill-opacity="0.92">
-            <circle cx="150" cy="20" r="2.2"/>
-            <circle cx="196" cy="20.5" r="1.6"/>
-            <circle cx="214" cy="24" r="1.1"/>
-            <circle cx="560" cy="40" r="1.3"/>
-            <circle cx="870" cy="20" r="2.2"/>
-            <circle cx="916" cy="20.5" r="1.6"/>
-            <circle cx="934" cy="24" r="1.1"/>
-            <circle cx="1280" cy="40" r="1.3"/>
-            <circle cx="1590" cy="20" r="2.2"/>
-            <circle cx="1636" cy="20.5" r="1.6"/>
-            <circle cx="1654" cy="24" r="1.1"/>
-            <circle cx="2000" cy="40" r="1.3"/>
-            <circle cx="2310" cy="20" r="2.2"/>
-            <circle cx="2356" cy="20.5" r="1.6"/>
-            <circle cx="2374" cy="24" r="1.1"/>
-            <circle cx="2720" cy="40" r="1.3"/>
+        <path fill="url(#waveTone)" d="M0 18C120 10 240 10 360 18C480 26 600 26 720 18C840 10 960 10 1080 18C1200 26 1320 26 1440 18C1560 10 1680 10 1800 18C1920 26 2040 26 2160 18C2280 10 2400 10 2520 18C2640 26 2760 26 2880 18V36H0Z"/>
+        <path fill="none" stroke="#7FB4E2" stroke-opacity="0.3" stroke-width="5" d="M0 18C120 10 240 10 360 18C480 26 600 26 720 18C840 10 960 10 1080 18C1200 26 1320 26 1440 18C1560 10 1680 10 1800 18C1920 26 2040 26 2160 18C2280 10 2400 10 2520 18C2640 26 2760 26 2880 18"/>
+        <path fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" d="M0 18C120 10 240 10 360 18C480 26 600 26 720 18C840 10 960 10 1080 18C1200 26 1320 26 1440 18C1560 10 1680 10 1800 18C1920 26 2040 26 2160 18C2280 10 2400 10 2520 18C2640 26 2760 26 2880 18"/>
+        <path fill="none" stroke="#FFFFFF" stroke-opacity="0.48" stroke-width="1.1" stroke-linecap="round" d="M0 24C120 16 240 16 360 24C480 32 600 32 720 24C840 16 960 16 1080 24C1200 32 1320 32 1440 24C1560 16 1680 16 1800 24C1920 32 2040 32 2160 24C2280 16 2400 16 2520 24C2640 32 2760 32 2880 24"/>
+        <g class="foam-bubbles" fill="#FFFFFF" fill-opacity="0.9">
+            <circle cx="146" cy="14.5" r="1.7"/>
+            <circle cx="178" cy="13" r="1.1"/>
+            <circle cx="206" cy="16" r="0.8"/>
+            <circle cx="556" cy="24" r="0.9"/>
+            <circle cx="866" cy="14.5" r="1.7"/>
+            <circle cx="898" cy="13" r="1.1"/>
+            <circle cx="926" cy="16" r="0.8"/>
+            <circle cx="1276" cy="24" r="0.9"/>
+            <circle cx="1586" cy="14.5" r="1.7"/>
+            <circle cx="1618" cy="13" r="1.1"/>
+            <circle cx="1646" cy="16" r="0.8"/>
+            <circle cx="1996" cy="24" r="0.9"/>
+            <circle cx="2306" cy="14.5" r="1.7"/>
+            <circle cx="2338" cy="13" r="1.1"/>
+            <circle cx="2366" cy="16" r="0.8"/>
+            <circle cx="2716" cy="24" r="0.9"/>
         </g>
       </svg>
     </div>

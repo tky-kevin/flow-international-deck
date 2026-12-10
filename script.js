@@ -14,6 +14,9 @@
   const nextBtn = document.getElementById("nextBtn");
   const hudCount = document.getElementById("hudCount");
   const waveFill = document.getElementById("waveFill");
+  const backdrop = document.querySelector(".backdrop");
+  let hasRendered = false;
+  let bgX = 0;
   const overview = document.getElementById("overview");
   const overviewGrid = document.getElementById("overviewGrid");
   const overviewBtn = document.getElementById("overviewBtn");
@@ -155,7 +158,7 @@
     const vv = window.visualViewport;
     const w = vv ? vv.width : window.innerWidth;
     const h = vv ? vv.height : window.innerHeight;
-    const waveH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--wave-h")) || 64;
+    const waveH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--wave-h")) || 32;
     const usableH = Math.max(160, h - waveH);
     const margin = Math.max(14, Math.min(44, Math.min(w, usableH) * 0.035));
     const availW = Math.max(1, w - margin * 2);
@@ -179,6 +182,12 @@
     const progress = total > 1 ? current / (total - 1) : 1;
     waveFill.style.width = progress * 100 + "%";
     waveFill.classList.toggle("is-complete", current === total - 1);
+
+    if (backdrop && hasRendered) {
+      bgX += 56;
+      backdrop.style.setProperty("--bg-x", bgX + "px");
+    }
+    hasRendered = true;
 
     if (!options.silentHash) {
       const slide = slides[current];
