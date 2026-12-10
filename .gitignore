@@ -1,0 +1,8 @@
+# 產生的截圖與 PDF，不納入版控
+_shots/
+*.pdf
+
+# 系統檔案
+Thumbs.db
+desktop.ini
+.DS_Store
