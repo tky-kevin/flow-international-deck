@@ -158,11 +158,10 @@
     const vv = window.visualViewport;
     const w = vv ? vv.width : window.innerWidth;
     const h = vv ? vv.height : window.innerHeight;
-    const waveH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--wave-h")) || 32;
-    const usableH = Math.max(160, h - waveH);
-    const margin = Math.max(14, Math.min(44, Math.min(w, usableH) * 0.035));
+    /* 以整個視窗上下置中，海浪不參與排版 */
+    const margin = Math.max(14, Math.min(44, Math.min(w, h) * 0.035));
     const availW = Math.max(1, w - margin * 2);
-    const availH = Math.max(1, h - waveH - margin * 2);
+    const availH = Math.max(1, h - margin * 2);
     const scale = Math.min(availW / 1280, availH / 720);
     stage.style.transform = "scale(" + scale + ")";
   }
@@ -232,13 +231,14 @@
       btn.className = "overview-item";
       btn.type = "button";
       btn.dataset.index = String(i);
+      btn.style.setProperty("--i", String(i));
       btn.innerHTML =
         '<span class="ov-num">' + String(i + 1).padStart(2, "0") + "</span>" +
         '<span class="ov-title">' + (slide.dataset.title || "第 " + (i + 1) + " 頁") + "</span>" +
         '<span class="ov-section">' + (slide.dataset.section || "") + "</span>";
       btn.addEventListener("click", function () {
-        show(i);
         closeOverview();
+        show(i);
       });
       overviewGrid.appendChild(btn);
     });
@@ -250,15 +250,30 @@
     });
   }
 
+  let overviewExitTimer = null;
+
+  /* 退場動畫進行中視同已關閉，避免快捷鍵誤判成「開著」 */
+  function isOverviewOpen() {
+    return overview.classList.contains("open") && !overview.classList.contains("is-exit");
+  }
+
   function openOverview() {
+    clearTimeout(overviewExitTimer);
+    overview.classList.remove("is-exit");
     overview.classList.add("open");
     overview.setAttribute("aria-hidden", "false");
     updateOverviewActive();
   }
 
   function closeOverview() {
-    overview.classList.remove("open");
+    if (!overview.classList.contains("open")) return;
+    /* 叉叉、點背景、選頁跳轉都用同一個往上翻出的退場 */
+    overview.classList.add("is-exit");
     overview.setAttribute("aria-hidden", "true");
+    clearTimeout(overviewExitTimer);
+    overviewExitTimer = setTimeout(function () {
+      overview.classList.remove("open", "is-exit");
+    }, 620);
   }
 
   /* ---------- Notes ---------- */
@@ -343,20 +358,20 @@
 
     if (key === "Escape") {
       if (help.classList.contains("open")) { toggleHelp(false); return; }
-      if (overview.classList.contains("open")) { closeOverview(); return; }
+      if (isOverviewOpen()) { closeOverview(); return; }
       if (notesOpen) { toggleNotes(); return; }
       return;
     }
 
     if (key === "ArrowRight" || key === "PageDown" || key === " " || key === "Enter") {
-      if (overview.classList.contains("open")) return;
+      if (isOverviewOpen()) return;
       e.preventDefault();
       next();
       return;
     }
 
     if (key === "ArrowLeft" || key === "PageUp") {
-      if (overview.classList.contains("open")) return;
+      if (isOverviewOpen()) return;
       e.preventDefault();
       prev();
       return;
@@ -366,7 +381,7 @@
     if (key === "End") { e.preventDefault(); show(total - 1); return; }
 
     const lower = key.toLowerCase();
-    if (lower === "o") { e.preventDefault(); overview.classList.contains("open") ? closeOverview() : openOverview(); return; }
+    if (lower === "o") { e.preventDefault(); isOverviewOpen() ? closeOverview() : openOverview(); return; }
     if (lower === "n") { e.preventDefault(); toggleNotes(); return; }
     if (lower === "f") { e.preventDefault(); toggleFullscreen(); return; }
     if (lower === "p") { e.preventDefault(); printDeck(); return; }

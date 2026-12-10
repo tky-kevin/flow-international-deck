@@ -95,7 +95,6 @@ a { color: inherit; }
   display: flex;
   align-items: center;
   justify-content: center;
-  padding-bottom: var(--wave-h);
   outline: none;
 }
 
@@ -1340,8 +1339,8 @@ p { margin: 0; }
 
 .hud {
   position: fixed;
-  top: 14px;
   right: 16px;
+  bottom: calc(var(--wave-h) + 12px);
   z-index: 40;
   display: flex;
   align-items: center;
@@ -1356,6 +1355,7 @@ p { margin: 0; }
 }
 
 .hud:hover { opacity: 1; }
+
 
 .hud-btn {
   width: 29px;
@@ -1374,6 +1374,8 @@ p { margin: 0; }
 .hud-btn svg { width: 15px; height: 15px; }
 
 .hud-btn:hover { background: #EDF3FB; color: var(--blue); }
+
+.hud-btn:active { transform: scale(0.92); }
 
 .hud-text {
   width: auto;
@@ -1407,14 +1409,58 @@ p { margin: 0; }
   position: fixed;
   inset: 0;
   z-index: 60;
-  display: none;
+  display: flex;
   flex-direction: column;
   padding: 42px 56px 28px;
   background: rgba(247, 250, 254, 0.98);
   backdrop-filter: blur(8px);
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s var(--ease), visibility 0s linear 0.34s;
 }
 
-.overview.open { display: flex; }
+.overview.open {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 0.2s var(--ease), visibility 0s;
+}
+
+/* 總覽進場：標題、格線、頁尾依序浮起，卡片再逐張跟上 */
+.overview-head,
+.overview-foot {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.4s var(--ease), transform 0.4s var(--ease);
+}
+
+.overview.open .overview-head,
+.overview.open .overview-foot {
+  opacity: 1;
+  transform: none;
+}
+
+.overview.open .overview-foot { transition-delay: 0.08s; }
+
+/* 關閉時沿用同一個方向：內容繼續往上翻出，而不是原路退回 */
+.overview.is-exit {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.42s var(--ease), visibility 0s linear 0.48s;
+}
+
+.overview.is-exit .overview-head,
+.overview.is-exit .overview-foot,
+.overview.is-exit .overview-grid {
+  opacity: 0;
+  transform: translateY(-18px);
+}
+
+.overview.is-exit .overview-item {
+  opacity: 0;
+  transition-delay: calc(var(--i, 0) * 6ms);
+}
 
 .overview-head {
   display: flex;
@@ -1456,6 +1502,14 @@ p { margin: 0; }
   gap: 12px;
   overflow-y: auto;
   min-height: 0;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.4s var(--ease), transform 0.4s var(--ease);
+}
+
+.overview.open .overview-grid {
+  opacity: 1;
+  transform: none;
 }
 
 .overview-item {
@@ -1468,7 +1522,17 @@ p { margin: 0; }
   background: #fff;
   text-align: left;
   cursor: pointer;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  opacity: 0;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.3s var(--ease);
+}
+
+/* 卡片只做淡入、位移交給整個格線，避免暫時撐高造成捲軸閃現與版面跳動 */
+.overview.open .overview-item {
+  opacity: 1;
+  transition-delay: calc(var(--i, 0) * 8ms);
 }
 
 .overview-item:hover { border-color: #BBD2F2; }
@@ -1508,19 +1572,35 @@ p { margin: 0; }
 .notes-panel {
   position: fixed;
   right: 24px;
-  bottom: 82px;
+  bottom: calc(var(--wave-h) + 62px);
   z-index: 55;
   width: 470px;
   max-height: 70vh;
-  display: none;
+  display: flex;
   flex-direction: column;
   padding: 22px 24px 18px;
   border-radius: 14px;
   background: #fff;
   box-shadow: 0 24px 60px rgba(11, 31, 58, 0.2);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(10px) scale(0.98);
+  transform-origin: 100% 100%;
+  transition:
+    opacity 0.28s var(--ease),
+    transform 0.34s var(--ease),
+    visibility 0s linear 0.34s;
 }
 
-.notes-panel.open { display: flex; }
+.notes-panel.open {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.28s var(--ease),
+    transform 0.34s var(--ease),
+    visibility 0s;
+}
 
 .notes-head {
   display: flex;
@@ -1572,14 +1652,21 @@ p { margin: 0; }
   position: fixed;
   inset: 0;
   z-index: 70;
-  display: none;
+  display: flex;
   align-items: center;
   justify-content: center;
   background: rgba(9, 28, 52, 0.4);
   backdrop-filter: blur(3px);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.26s var(--ease), visibility 0s linear 0.26s;
 }
 
-.help.open { display: flex; }
+.help.open {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.26s var(--ease), visibility 0s;
+}
 
 .help-card {
   width: 440px;
@@ -1587,6 +1674,14 @@ p { margin: 0; }
   border-radius: 16px;
   background: #fff;
   box-shadow: 0 30px 70px rgba(9, 28, 52, 0.3);
+  opacity: 0;
+  transform: translateY(14px) scale(0.975);
+  transition: opacity 0.3s var(--ease), transform 0.34s var(--ease);
+}
+
+.help.open .help-card {
+  opacity: 1;
+  transform: none;
 }
 
 .help-head {
@@ -1621,7 +1716,7 @@ p { margin: 0; }
 .toast {
   position: fixed;
   left: 50%;
-  bottom: 26px;
+  bottom: calc(var(--wave-h) + 18px);
   z-index: 80;
   transform: translate(-50%, 14px);
   padding: 10px 18px;
@@ -1646,6 +1741,23 @@ p { margin: 0; }
   .foam-bubbles { animation: none; }
   .slide.active { -webkit-mask-image: none; mask-image: none; }
   .wave-fill { transition: none; }
+  .overview,
+  .overview-head,
+  .overview-foot,
+  .overview-grid,
+  .overview-item,
+  .notes-panel,
+  .help,
+  .help-card { transition: none; }
+  .overview,
+  .overview-head,
+  .overview-foot,
+  .overview-grid,
+  .overview-item,
+  .notes-panel,
+  .help,
+  .help-card { opacity: 1; transform: none; }
+
   .backdrop::before { transition: none; }
 }
 
