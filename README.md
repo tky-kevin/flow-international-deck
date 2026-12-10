@@ -3,6 +3,12 @@
 國立臺灣海洋大學「社會企業經營與行銷」課程
 個案分析：若水國際的經營與行銷策略
 
+## 線上版
+
+<https://tky-kevin.github.io/flow-international-deck/>
+
+GitHub Pages 直接以 `main` 分支根目錄發布；推上去約一分鐘後自動更新。
+
 ## 檔案說明
 
 | 檔案 | 用途 |
@@ -11,11 +17,11 @@
 | `styles.css` | 版面、色彩、字型與列印樣式 |
 | `script.js` | 翻頁、總覽、講者備忘、全螢幕、列印與每頁講稿 |
 | `assets/flow-logo.svg` | 若水 logo（真向量路徑：玻璃輪廓與字標，套用品牌藍漸層） |
-| `待確認事項.md` | 需要組員／老師確認的資料與假設 |
+| `tools/` | 開發與檢查腳本，不影響簡報播放（見下方說明） |
 
 ## 播放方式
 
-1. 直接雙擊 `index.html`，用 Chrome 或 Edge 開啟。
+1. 直接雙擊 `index.html`，用 Chrome 或 Edge 開啟；或開線上版網址。
 2. 按 `F` 進入全螢幕，即為 16:9 簡報畫面。
 3. 視窗比例改變時會自動等比例縮放，畫面不會被裁切；投影機、筆電與手機預覽皆可。
 4. 不需要網路，也不需要安裝任何軟體；簡報時請整資料夾一起帶走。
@@ -60,6 +66,19 @@
 - 結尾頁改用與內頁相同的白底與字體層級，只留藍色「敬請指教」作為唯一重點，右側以同一顆向量 logo 收束全場。
 - 封面 logo 使用 `assets/flow-logo.svg`（純向量路徑，保留品牌藍漸層），其餘圖示以 CSS／SVG 繪製，離線可完整呈現。
 - 內文以 Noto Sans TC 為主，Windows 環境自動退回微軟正黑體。
+
+## 開發工具
+
+需要 Python 3 與 `playwright`（`pip install playwright`）以及本機 Chrome，僅在改版後自我檢查時使用。
+
+| 檔案 | 用途 |
+| --- | --- |
+| `tools/check_layout.py` | 逐頁掃描文字是否超出安全範圍，並輸出 `_shots/` 截圖 |
+| `tools/check_fit.py` | 在 8 種視窗尺寸量測四邊留白是否對稱 |
+| `tools/check_ui.py` | 檢查總覽、備忘面板與列印，並匯出 `_shots/_deck.pdf` |
+| `tools/build_logo.py` | 從原始點陣 logo 重新產生 `assets/flow-logo.svg`（需 opencv、scikit-image、fontTools） |
+
+執行方式：在專案根目錄 `python tools/check_layout.py`，其餘同理。截圖與 PDF 會集中在 `_shots/`，不納入版控。
 
 ## 內容架構（19 頁）
 

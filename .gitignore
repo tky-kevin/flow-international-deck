@@ -6,3 +6,11 @@ _shots/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# 不對外公開的內部筆記與產出
+待確認事項.md
+_待確認事項.md
+pptx_dump.txt
+
+# Python
+__pycache__/

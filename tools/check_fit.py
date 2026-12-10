@@ -1,7 +1,7 @@
 import asyncio, os
 from playwright.async_api import async_playwright
 
-ROOT = r"C:\Users\tkyke\Desktop\社會企業通識報告"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 URL = "file:///" + os.path.join(ROOT, "index.html").replace("\\", "/")
 SIZES = [(1920,1080),(1600,900),(1366,768),(1280,720),(1024,768),(900,1200),(800,600),(390,844)]
 

@@ -1,7 +1,7 @@
 import asyncio, os
 from playwright.async_api import async_playwright
 
-ROOT = r"C:\Users\tkyke\Desktop\社會企業通識報告"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "_shots")
 
 async def main():

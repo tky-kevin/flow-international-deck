@@ -17,7 +17,7 @@ from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont, TTCollection
 
-ROOT = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(os.path.expanduser("~"), "Downloads", "images-Photoroom.png")
 OUT = os.path.join(ROOT, "assets", "flow-logo.svg")
 FONT_CN = r"C:\Windows\Fonts\msjhbd.ttc"
