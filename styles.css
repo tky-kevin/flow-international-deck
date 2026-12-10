@@ -1204,6 +1204,20 @@ p { margin: 0; }
   color: var(--ink);
 }
 
+/* 分工：職責名稱在前、範圍在後，維持單行好讀 */
+.team-table td .team-task {
+  font-size: 23px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.team-table td .team-scope {
+  margin-left: 14px;
+  font-size: 19px;
+  color: var(--muted);
+  letter-spacing: 0.01em;
+}
+
 .team-table td:nth-child(2),
 .team-table td:nth-child(4) {
   font-family: var(--font-num);
