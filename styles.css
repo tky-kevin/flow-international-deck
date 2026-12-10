@@ -130,40 +130,63 @@ a { color: inherit; }
   opacity: 1;
   visibility: visible;
   animation: slide-wipe var(--motion) var(--ease) both;
+  -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 72px), transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 72px), transparent 100%);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: calc(100% + 72px) 100%;
+  mask-size: calc(100% + 72px) 100%;
+  -webkit-mask-position: left top;
+  mask-position: left top;
 }
 
+/* 遮罩邊緣留有 72px 的柔邊，擦入時不會切出白色直線 */
 @keyframes slide-wipe {
   from {
     opacity: 0;
-    clip-path: inset(0 100% 0 0);
     transform: translateX(-56px);
+    -webkit-mask-size: 0% 100%;
+    mask-size: 0% 100%;
   }
   to {
     opacity: 1;
-    clip-path: inset(0 0 0 0);
     transform: none;
+    -webkit-mask-size: calc(100% + 72px) 100%;
+    mask-size: calc(100% + 72px) 100%;
   }
 }
 
 .is-back .slide.active {
   animation-name: slide-wipe-back;
+  -webkit-mask-image: linear-gradient(270deg, #000 0, #000 calc(100% - 72px), transparent 100%);
+  mask-image: linear-gradient(270deg, #000 0, #000 calc(100% - 72px), transparent 100%);
+  -webkit-mask-position: right top;
+  mask-position: right top;
 }
 
 @keyframes slide-wipe-back {
   from {
     opacity: 0;
-    clip-path: inset(0 0 0 100%);
     transform: translateX(56px);
+    -webkit-mask-size: 0% 100%;
+    mask-size: 0% 100%;
   }
   to {
     opacity: 1;
-    clip-path: inset(0 0 0 0);
     transform: none;
+    -webkit-mask-size: calc(100% + 72px) 100%;
+    mask-size: calc(100% + 72px) 100%;
   }
 }
 
 .slide.no-anim,
 .slide.no-anim.active { animation: none; }
+
+/* 動畫結束後移除遮罩，讓文字回到正常的次像素渲染 */
+.slide.is-settled {
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
 
 .slide-head {
   display: flex;
@@ -1621,6 +1644,7 @@ p { margin: 0; }
   .wave-track,
   .wave-front,
   .foam-bubbles { animation: none; }
+  .slide.active { -webkit-mask-image: none; mask-image: none; }
   .wave-fill { transition: none; }
   .backdrop::before { transition: none; }
 }
@@ -1668,6 +1692,8 @@ p { margin: 0; }
     transform: none !important;
     animation: none !important;
     clip-path: none !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
     page-break-after: always;
     page-break-inside: avoid;
     break-after: page;

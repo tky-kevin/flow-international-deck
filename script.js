@@ -169,6 +169,14 @@
 
   /* ---------- Render ---------- */
 
+  if (stage) {
+    stage.addEventListener("animationend", function (e) {
+      if (e.target.classList && e.target.classList.contains("slide")) {
+        e.target.classList.add("is-settled");
+      }
+    });
+  }
+
   function show(index, opts) {
     const options = opts || {};
     const target = Math.max(0, Math.min(total - 1, index));
@@ -176,6 +184,7 @@
     current = target;
 
     slides.forEach((slide, i) => {
+      if (dir) slide.classList.remove("is-settled");
       slide.classList.toggle("active", i === current);
       slide.setAttribute("aria-hidden", i === current ? "false" : "true");
     });
