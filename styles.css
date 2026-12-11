@@ -522,39 +522,13 @@ p { margin: 0; }
   color: var(--ink);
 }
 
-/* ---------- Slide 08 stats ---------- */
-
-.stat-row {
-  display: flex;
-  align-items: flex-end;
-  gap: 56px;
-  margin-top: 10px;
-}
-
-.stat b {
-  display: block;
-  font-family: var(--font-num);
-  font-size: 56px;
-  line-height: 1;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: var(--blue);
-}
-
-.stat span {
-  display: block;
-  margin-top: 8px;
-  font-size: 20px;
-  color: var(--muted);
-}
-
 /* ---------- Slide 05 ---------- */
 
 .p5-grid {
   display: grid;
-  grid-template-columns: 0.95fr 1.2fr 0.95fr;
-  gap: 56px;
-  margin-top: 34px;
+  grid-template-columns: 0.7fr 1.05fr 2fr;
+  gap: 48px;
+  margin-top: 18px;
   flex: 1;
 }
 
@@ -564,20 +538,15 @@ p { margin: 0; }
   min-width: 0;
 }
 
-.p5-label {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: var(--faint);
+.p5-col .slide-title {
+  margin: 0 0 22px;
 }
 
 /* 實績：四個數字直向排列 */
 .p5-stats {
   display: flex;
   flex-direction: column;
-  gap: 32px;
-  margin-top: 30px;
+  gap: 40px;
 }
 
 .p5-stat b {
@@ -597,104 +566,108 @@ p { margin: 0; }
   color: var(--muted);
 }
 
-/* 組織：主幹在左，四個單位由上往下展開 */
-.org-v {
+/* 組織：上方兩位負責人，主幹往下接到四個橫向部門 */
+.org-h {
   display: flex;
   flex-direction: column;
-  margin-top: 30px;
+  align-items: center;
+  justify-content: center;
   flex: 1;
+  padding-bottom: 24px;
 }
 
-.org-v-head span {
+.org-h-head {
+  text-align: center;
+}
+
+.org-h-head span {
   display: block;
-  font-size: 16px;
+  font-size: 15px;
+  font-weight: 500;
   letter-spacing: 0.04em;
   color: var(--muted);
 }
 
-.org-v-head b {
+.org-h-head b {
   display: block;
   margin-top: 2px;
-  font-size: 29px;
-  line-height: 1.25;
-  font-weight: 800;
-  color: var(--ink);
-}
-
-.org-v-stem {
-  width: 1px;
-  height: 18px;
-  margin-left: 4px;
-  background: #C6D5E7;
-}
-
-.org-v-units {
-  position: relative;
-  margin: 20px 0 0;
-  padding: 0 0 0 30px;
-  list-style: none;
-}
-
-.org-v-units::before {
-  content: "";
-  position: absolute;
-  top: -20px;
-  left: 4px;
-  width: 1px;
-  height: 31px;
-  background: #C6D5E7;
-}
-
-.org-v-units li {
-  position: relative;
-  padding-bottom: 54px;
-  font-size: 21px;
-  line-height: 1.35;
+  font-size: 20px;
+  line-height: 1.3;
   font-weight: 700;
   color: var(--ink);
 }
 
-.org-v-units li:last-child { padding-bottom: 0; }
-
-/* 每段主幹由節點往下接到下一個節點，最后一个節點後不再延伸 */
-.org-v-axis {
-  position: absolute;
-  top: 16px;
-  bottom: -10px;
-  left: 4px;
+.org-h-stem {
   width: 1px;
-  background: #C6D5E7;
+  height: 40px;
+  background: #B9CBE0;
 }
 
-.org-v-units li:last-child .org-v-axis { display: none; }
+.org-h-trunk {
+  width: 1px;
+  height: 170px;
+  background: #B9CBE0;
+}
 
-.org-v-units li::before {
+.org-h-units {
+  position: relative;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin: 0;
+  padding: 38px 0 0;
+  list-style: none;
+  text-align: center;
+}
+
+.org-h-units::before {
   content: "";
   position: absolute;
-  top: 14px;
-  left: -26px;
-  width: 26px;
+  top: 0;
+  left: 12.5%;
+  right: 12.5%;
   height: 1px;
-  background: #C6D5E7;
+  background: #B9CBE0;
 }
 
-.org-v-units li::after {
+.org-h-units li {
+  position: relative;
+  padding: 0 3px;
+  font-size: 19px;
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.org-h-units li::before {
   content: "";
   position: absolute;
-  top: 11px;
-  left: -29px;
-  width: 7px;
-  height: 7px;
+  top: -38px;
+  left: 50%;
+  width: 1px;
+  height: 38px;
+  background: #B9CBE0;
+}
+
+.org-h-units li::after {
+  content: "";
+  position: absolute;
+  top: -41px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
   border-radius: 50%;
   background: var(--blue);
 }
 
-.org-v-units li b { display: block; }
+.org-h-units li b { display: block; }
 
-.org-v-units li span {
+.org-h-units li span {
   display: block;
   margin-top: 2px;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 500;
   color: var(--muted);
 }
@@ -702,14 +675,14 @@ p { margin: 0; }
 /* 沿革：細線與節點往下串，年份用數字字體 */
 .p5-years {
   position: relative;
-  margin: 30px 0 0;
+  margin: 0;
   padding: 0 0 0 30px;
   list-style: none;
 }
 
 .p5-years li {
   position: relative;
-  padding-bottom: 24px;
+  padding-bottom: 26px;
 }
 
 .p5-years li:last-child { padding-bottom: 0; }
@@ -730,7 +703,7 @@ p { margin: 0; }
   position: absolute;
   top: 13px;
   bottom: -7px;
-  left: 4px;
+  left: -26px;
   width: 1px;
   background: #C6D5E7;
 }
@@ -740,7 +713,7 @@ p { margin: 0; }
 .p5-years b {
   display: block;
   font-family: var(--font-num);
-  font-size: 21px;
+  font-size: 28px;
   font-weight: 800;
   letter-spacing: 0.02em;
   color: var(--blue);
@@ -749,442 +722,10 @@ p { margin: 0; }
 .p5-years span {
   display: block;
   margin-top: 2px;
-  font-size: 16px;
-  line-height: 1.4;
-  color: var(--body);
-}
-
-.p5-note {
-  margin: 20px 0 0;
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--faint);
-}
-
-/* ---------- Cover ---------- */
-
-.slide.cover {
-  padding: 0;
-  display: grid;
-  grid-template-columns: 60% 40%;
-  background: #fff;
-}
-
-.cover-left {
-  display: flex;
-  flex-direction: column;
-  padding: 38px 52px 30px 68px;
-  background: #fff;
-}
-
-.cover-topline {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  letter-spacing: 0.06em;
-}
-
-.cover-univ {
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  color: var(--muted);
-}
-
-.cover-course {
-  font-size: 19px;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  color: var(--ink);
-}
-
-.cover-title {
-  margin: 56px 0 0;
-  font-size: 56px;
-  line-height: 1.16;
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  color: var(--ink);
-}
-
-.cover-title-small {
-  display: block;
-  margin-bottom: 6px;
-  font-size: 27px;
-  font-weight: 600;
-  letter-spacing: 0;
-  color: var(--body);
-}
-
-.cover-subject { color: var(--blue); }
-
-.cover-sub {
-  margin-top: 22px;
-  font-size: 25px;
-  line-height: 1.5;
-  color: var(--body);
-}
-
-/* 指導老師、組長與組員共用同一組欄位，第二欄與第三欄因此完全對齊 */
-.cover-people {
-  display: grid;
-  grid-template-columns: repeat(3, max-content);
-  column-gap: 36px;
-  row-gap: 6px;
-  align-items: start;
-  margin-top: 96px;
-}
-
-.cover-people .meta-label { white-space: nowrap; }
-
-.cover-people-label {
-  grid-column: 1 / -1;
-  margin-top: 14px;
-}
-
-.meta-label {
-  display: block;
-  font-size: 17px;
-  letter-spacing: 0.06em;
-  color: var(--faint);
-}
-
-.meta-value {
-  display: block;
-  margin-top: 5px;
-  font-size: 21px;
-  font-weight: 700;
-  color: var(--ink);
-}
-
-.meta-value em {
-  font-style: normal;
-  font-family: var(--font-num);
-  font-weight: 500;
-  font-size: 18px;
-  color: var(--muted);
-  letter-spacing: 0.02em;
-}
-
-/* 清單本身不佔格子，成員直接排進上面的三欄 */
-.cover-members {
-  display: contents;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.cover-members li {
-  font-size: 21px;
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.cover-members em {
-  font-style: normal;
-  font-family: var(--font-num);
-  font-size: 17px;
-  font-weight: 400;
-  color: var(--muted);
-}
-
-.cover-bottom {
-  display: flex;
-  gap: 26px;
-  margin-top: auto;
-  font-size: 17px;
-  color: var(--faint);
-}
-
-.cover-right {
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #fff;
-}
-
-.cover-logo {
-  display: block;
-  width: min(76%, 400px);
-  height: auto;
-  transform: translateX(-48px);
-}
-
-/* ---------- Outline ---------- */
-
-.outline-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 40px 72px;
-  margin: 44px 0 0;
-  padding: 0;
-  list-style: none;
-  align-content: center;
-  flex: 1;
-}
-
-.outline-item {
-  display: flex;
-  gap: 20px;
-  align-items: baseline;
-}
-
-.outline-num {
-  flex: 0 0 auto;
-  font-family: var(--font-num);
-  font-size: 21px;
-  font-weight: 800;
-  color: var(--blue);
-}
-
-.outline-item h3 {
-  margin: 0;
-  font-size: 30px;
-  line-height: 1.3;
-  font-weight: 800;
-  color: var(--ink);
-}
-
-.outline-item p {
-  margin-top: 6px;
-  font-size: 22px;
-  line-height: 1.5;
-  color: var(--muted);
-}
-
-/* ---------- Slide 04 ---------- */
-
-.belief-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 34px 64px;
-  margin-top: 34px;
-}
-
-.belief h3 {
-  margin: 0;
-  font-size: 29px;
-  line-height: 1.3;
-  font-weight: 800;
-  color: var(--ink);
-}
-
-.belief p {
-  margin-top: 8px;
-  font-size: var(--t-body);
-  line-height: 1.55;
-  color: var(--body);
-}
-
-.audience {
-  display: flex;
-  gap: 72px;
-  margin-top: auto;
-  padding-top: 16px;
-}
-
-.audience span {
-  display: block;
-  font-size: var(--t-label);
-  letter-spacing: 0.08em;
-  color: var(--blue);
-}
-
-.audience b {
-  display: block;
-  margin-top: 4px;
-  font-size: 26px;
-  font-weight: 800;
-  color: var(--ink);
-}
-
-/* ---------- Slide 05 ---------- */
-
-.org {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-top: 12px;
-}
-
-.org-head {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-}
-
-.org-head span {
-  font-size: 18px;
-  letter-spacing: 0.04em;
-  color: var(--muted);
-}
-
-.org-head b {
-  font-size: 30px;
-  line-height: 1.25;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-}
-
-.org-stem {
-  position: relative;
-  width: 1px;
-  height: 16px;
-  background: #CBD8E8;
-}
-
-.org-stem::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: -2px;
-  width: 5px;
-  height: 5px;
-  margin-left: -2.5px;
-  border-radius: 50%;
-  background: var(--blue);
-}
-
-.org-units {
-  position: relative;
-  width: 100%;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0;
-  margin: 0;
-  padding: 30px 0 0;
-  list-style: none;
-  text-align: center;
-}
-
-.org-units::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 12.5%;
-  right: 12.5%;
-  height: 1px;
-  background: #C6D5E7;
-}
-
-.org-units li {
-  position: relative;
-  padding: 0 18px;
-  font-size: 21px;
-  line-height: 1.35;
-  font-weight: 700;
-  color: var(--ink);
-}
-
-.org-units li::before {
-  content: "";
-  position: absolute;
-  top: -30px;
-  left: 50%;
-  width: 1px;
-  height: 30px;
-  background: #C6D5E7;
-}
-
-.org-units li::after {
-  content: "";
-  position: absolute;
-  top: -33px;
-  left: 50%;
-  width: 7px;
-  height: 7px;
-  margin-left: -3.5px;
-  border-radius: 50%;
-  background: var(--blue);
-}
-
-.org-units li b {
-  display: block;
-  font-weight: 700;
-}
-
-.org-units li span {
-  display: block;
-  margin-top: 2px;
-  font-size: 17px;
-  font-weight: 500;
-  color: var(--muted);
-}
-
-/* 沿革：一條細線串起五個節點，年份用數字字體，說明維持內文字級 */
-.yearline {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 0;
-  margin: 8px 0 0;
-  padding: 20px 0 0;
-  list-style: none;
-  text-align: center;
-}
-
-.yearline::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 10%;
-  right: 10%;
-  height: 1px;
-  background: #C6D5E7;
-}
-
-.yearline li {
-  position: relative;
-  padding: 0 8px;
-}
-
-.yearline li::before {
-  content: "";
-  position: absolute;
-  top: -23px;
-  left: 50%;
-  width: 7px;
-  height: 7px;
-  margin-left: -3.5px;
-  border-radius: 50%;
-  background: #C6D5E7;
-}
-
-.yearline b {
-  display: block;
-  font-family: var(--font-num);
-  font-size: 21px;
-  font-weight: 800;
-  letter-spacing: 0.02em;
-  color: var(--blue);
-}
-
-.yearline span {
-  display: block;
-  margin-top: 5px;
-  font-size: 16px;
-  line-height: 1.35;
-  color: var(--body);
-}
-
-.yearline-label {
-  margin: 26px 0 0;
   font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: var(--faint);
+  line-height: 1.35;
+  color: var(--body);
 }
-
-.yearline-note {
-  margin-top: 12px;
-  font-size: var(--t-note);
-  color: var(--faint);
-  text-align: right;
-}
-
 
 /* ---------- Slide 06 ---------- */
 
@@ -1369,46 +910,63 @@ p { margin: 0; }
 
 .swot-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 34px;
-  margin-top: 44px;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  column-gap: 56px;
+  row-gap: 18px;
+  margin-top: 18px;
   flex: 1;
-  align-content: center;
 }
 
-.swot-head {
+.swot-quad {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.swot-quad-head {
   display: flex;
   align-items: baseline;
   gap: 12px;
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--ink);
 }
 
-.swot-head span {
+.swot-quad-head span {
   font-family: var(--font-num);
-  font-size: 42px;
+  font-size: 30px;
   line-height: 1;
   font-weight: 800;
   color: var(--blue);
 }
 
-.swot-head h3 {
+.swot-items {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
   margin: 0;
-  font-size: 28px;
+  padding: 0;
+  list-style: none;
+}
+
+.swot-items li {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.swot-items b {
+  display: block;
+  font-size: 14px;
+  line-height: 1.4;
   font-weight: 800;
   color: var(--ink);
 }
 
-.swot-col ul {
-  margin: 24px 0 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 26px;
-}
-
-.swot-col li {
-  font-size: var(--t-body);
-  line-height: 1.5;
+.swot-items span {
+  display: block;
   color: var(--body);
 }
 

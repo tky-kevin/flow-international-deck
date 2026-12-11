@@ -198,13 +198,13 @@
       <!-- 05 ORG + RECORD -->
       <section class="slide" data-title="組織架構、團隊與實績" data-section="01 企業的類型與簡介">
         <header class="slide-head">
-          <div class="eyebrow">組織架構、團隊與實績</div>
+          <div class="eyebrow" aria-hidden="true"></div>
           <div class="page-no">05</div>
         </header>
 
         <div class="p5-grid">
           <section class="p5-col">
-            <p class="p5-label">實績</p>
+            <h2 class="slide-title">實績</h2>
             <div class="p5-stats">
               <div class="p5-stat"><b>70</b><span>人團隊</span></div>
               <div class="p5-stat"><b>300+</b><span>BIM 專案</span></div>
@@ -214,37 +214,38 @@
           </section>
 
           <section class="p5-col">
-            <p class="p5-label">組織架構</p>
-            <div class="org-v">
-              <div class="org-v-head">
+            <h2 class="slide-title">沿革</h2>
+            <ol class="p5-years">
+              <li><b>2007</b><span>1 億元公益創投，社企創業大賽</span></li>
+              <li><b>2009</b><span>轉為自行營運，聚焦身障就業</span></li>
+              <li><b>2013</b><span>29 次失敗後，BIM 事業獲利</span></li>
+              <li><b>2018</b><span>AI 數據事業，全台第一個身障標註團隊</span></li>
+              <li><b>2019</b><span>日本 FLOW 株式会社，當年損益平衡</span></li>
+              <li><b>2025</b><span>跨國 DEI 輸出</span></li>
+            </ol>
+          </section>
+          <section class="p5-col">
+            <h2 class="slide-title">組織架構</h2>
+            <div class="org-h">
+              <div class="org-h-head">
                 <span>董事會／創辦人</span>
                 <b>張明正</b>
               </div>
-              <div class="org-v-stem"></div>
-              <div class="org-v-head">
+              <div class="org-h-stem"></div>
+              <div class="org-h-head">
                 <span>執行長</span>
                 <b>陳潔如</b>
               </div>
-              <ul class="org-v-units">
-                <li><span class="org-v-axis" aria-hidden="true"></span><b>BIM 整合服務</b><span>事業部</span></li>
-                <li><span class="org-v-axis" aria-hidden="true"></span><b>人才發展部</b></li>
-                <li><span class="org-v-axis" aria-hidden="true"></span><b>影響力發展部</b></li>
-                <li><span class="org-v-axis" aria-hidden="true"></span><b>日本 FLOW</b><span>株式会社</span></li>
+              <div class="org-h-trunk"></div>
+              <ul class="org-h-units">
+                <li>BIM 整合服務<span>事業部</span></li>
+                <li>人才發展部</li>
+                <li>影響力發展部</li>
+                <li>日本 FLOW<span>株式会社</span></li>
               </ul>
             </div>
           </section>
 
-          <section class="p5-col">
-            <p class="p5-label">沿革</p>
-            <ol class="p5-years">
-              <li><b>2007</b><span>創立</span></li>
-              <li><b>2013</b><span>BIM 整合服務事業部</span></li>
-              <li><b>2018</b><span>AI 數據服務事業部</span></li>
-              <li><b>2019</b><span>日本 FLOW 株式会社</span></li>
-              <li><b>2025</b><span>跨國 DEI 輸出</span></li>
-            </ol>
-            <p class="p5-note">AI 標註線已退場，轉型脈絡見 P12。</p>
-          </section>
         </div>
       </section>
 
@@ -394,41 +395,44 @@
         <h2 class="slide-title">SWOT 分析</h2>
 
         <div class="swot-grid">
-          <div class="swot-col">
-            <div class="swot-head"><span>S</span><h3>優勢</h3></div>
-            <ul>
-              <li>全球首家社企 BIM</li>
-              <li>台灣前三大</li>
-              <li>300+ 專案實績</li>
+          <section class="swot-quad">
+            <h3 class="swot-quad-head"><span>S</span>優勢（Strengths）</h3>
+            <ul class="swot-items">
+              <li><b>BIM 實戰與規模領先：</b><span>台日前三大 BIM 服務商，累計逾 300 個醫療、半導體廠辦與公共工程實績。</span></li>
+              <li><b>「BIM × ICT」模組化製程：</b><span>將複雜建模拆解為標準任務並輔以自動化腳本，讓身障者穩定產出商業級品質。</span></li>
+              <li><b>完整職訓與支持系統：</b><span>透過職務再設計與輔具支持，系統化培育產業稀缺的 BIM 建模人力。</span></li>
+              <li><b>DEIA 品牌差異化：</b><span>具備社會企業與共融供應鏈資格，能協助大型客戶達成永續採購指標。</span></li>
             </ul>
-          </div>
-          <div class="swot-col">
-            <div class="swot-head"><span>W</span><h3>劣勢</h3></div>
-            <ul>
-              <li>支持成本高</li>
-              <li>規模僅 70 人</li>
-              <li>營收集中 BIM</li>
+          </section>
+          <section class="swot-quad">
+            <h3 class="swot-quad-head"><span>W</span>劣勢（Weaknesses）</h3>
+            <ul class="swot-items">
+              <li><b>培訓週期與支持成本高：</b><span>無背景學員需長期訓練，且須配置個別化輔具與支持人員，前期固定成本較高。</span></li>
+              <li><b>營收集中於單一業務：</b><span>AI 數據事業部結束營運後，營收高度依賴 BIM 服務，缺乏第二成長曲線分散風險。</span></li>
+              <li><b>企業規模與產能受限：</b><span>核心團隊約 70 至 80 人，資金與同時承接超大型統包案的產能低於大型工程集團。</span></li>
+              <li><b>專案制導致營收波動：</b><span>B2B 委外受限於建案發包時程、設計變更與驗收進度，現金流具週期性。</span></li>
             </ul>
-          </div>
-          <div class="swot-col">
-            <div class="swot-head"><span>O</span><h3>機會</h3></div>
-            <ul>
-              <li>ESG／DEI 採購</li>
-              <li>建築數位轉型</li>
-              <li>日本與亞洲市場</li>
+          </section>
+          <section class="swot-quad">
+            <h3 class="swot-quad-head"><span>O</span>機會（Opportunities）</h3>
+            <ul class="swot-items">
+              <li><b>BIM 制度化與智慧建築需求：</b><span>公共工程與高科技廠房逐步強制導入 BIM，既有建築數位化與維運需求擴大。</span></li>
+              <li><b>ESG 與 DEIA 採購趨勢：</b><span>企業重視供應鏈多元共融，有利拓展技術專案及對外提供共融顧問培訓服務。</span></li>
+              <li><b>公私協力緩解產業缺工：</b><span>營建業長期缺乏 BIM 人才，可透過政府職訓專班與企業合作獲取資源並對接需求。</span></li>
+              <li><b>日本營建數位轉型商機：</b><span>已設「日本 FLOW 株式會社」並具當地實績，可承接日本高齡化缺工下的跨境委外需求。</span></li>
             </ul>
-          </div>
-          <div class="swot-col">
-            <div class="swot-head"><span>T</span><h3>威脅</h3></div>
-            <ul>
-              <li>大型顧問價格戰</li>
-              <li>建築景氣循環</li>
-              <li>AI 自動化</li>
+          </section>
+          <section class="swot-quad">
+            <h3 class="swot-quad-head"><span>T</span>威脅（Threats）</h3>
+            <ul class="swot-items">
+              <li><b>AI 自動化取代基礎勞務：</b><span>自動標註與生成式 AI 普及已迫使 AI 數據事業部結束營運；未來 BIM 亦面臨自動化繪圖衝擊，須往高階整合轉型。</span></li>
+              <li><b>同業與低價外包競爭：</b><span>大型工程顧問、事務所自建團隊及東南亞低成本外包，在標準化專案上形成價格壓力。</span></li>
+              <li><b>營建與不動產景氣波動：</b><span>房市政策緊縮或企業資本支出放緩，可能導致建案延後發包並縮減建模預算。</span></li>
+              <li><b>高階複合型人才招募不易：</b><span>負責拆解任務與開發腳本的「BIM × ICT」管理及架構人才，面臨科技業高薪搶才競爭。</span></li>
             </ul>
-          </div>
+          </section>
         </div>
       </section>
-
       <!-- 11 STRATEGY -->
       <section class="slide" data-title="SWOT 策略分析" data-section="03 分析與前景評估">
         <header class="slide-head">
