@@ -908,6 +908,11 @@ p { margin: 0; }
 
 /* ---------- Slide 10 ---------- */
 
+/* 無 eyebrow 時把標題與矩陣一起上移，頁碼位置不變 */
+.p10-shift .slide-head { min-height: 0; }
+
+.p10-shift .slide-title { margin-top: 0; }
+
 .swot-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -931,7 +936,7 @@ p { margin: 0; }
   margin: 0 0 10px;
   font-size: 18px;
   font-weight: 800;
-  color: var(--ink);
+  color: var(--blue);
 }
 
 .swot-quad-head span {
