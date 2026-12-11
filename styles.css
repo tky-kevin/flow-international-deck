@@ -192,6 +192,7 @@ a { color: inherit; }
   align-items: baseline;
   justify-content: space-between;
   gap: 24px;
+  min-height: 25px;
 }
 
 .eyebrow {
