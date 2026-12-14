@@ -1374,25 +1374,47 @@ p { margin: 0; }
 
 .risk-outlook { margin-top: 32px; gap: 80px; }
 
+.risk-outlook .block-title {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.risk-outlook .block-title small {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
 .risk-rows {
   margin-top: 16px;
   display: flex;
   flex-direction: column;
 }
 
-.risk-row { padding: 6px 0; }
+.risk-row { padding: 9px 0; }
+
+.risk-rank {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--faint);
+}
 
 .risk-row h4 {
   margin: 0;
-  font-size: 27px;
+  font-size: 25px;
   line-height: 1.3;
   font-weight: 800;
   color: var(--ink);
 }
 
 .risk-row p {
-  margin-top: 2px;
-  font-size: 22px;
+  margin-top: 3px;
+  font-size: 20px;
   line-height: 1.45;
   color: var(--muted);
 }
@@ -1401,25 +1423,41 @@ p { margin: 0; }
   margin-top: 16px;
   display: flex;
   flex-direction: column;
-  gap: 26px;
+  gap: 22px;
 }
 
 .outlook-row span {
   display: block;
   font-family: var(--font-num);
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 700;
   letter-spacing: 0.06em;
   color: var(--blue);
 }
 
 .outlook-row h4 {
-  margin: 6px 0 0;
-  font-size: 28px;
+  margin: 4px 0 0;
+  font-size: 25px;
   line-height: 1.35;
   font-weight: 800;
   color: var(--ink);
 }
+
+.outlook-row p {
+  margin-top: 3px;
+  font-size: 20px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.risk-note {
+  margin-top: 26px;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--body);
+}
+
+.risk-note b { color: var(--ink); font-weight: 800; }
 
 /* ---------- Slide 14 ---------- */
 
@@ -1445,8 +1483,16 @@ p { margin: 0; }
   color: #C9DCF5;
 }
 
-.finding h3 {
+.finding p.finding-tag {
   margin: 16px 0 0;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--blue);
+}
+
+.finding h3 {
+  margin: 6px 0 0;
   font-size: 29px;
   line-height: 1.35;
   font-weight: 800;
@@ -1458,6 +1504,11 @@ p { margin: 0; }
   font-size: var(--t-body);
   line-height: 1.6;
   color: var(--body);
+}
+
+.finding.is-risk .finding-tag,
+.finding.is-risk .finding-stat {
+  color: var(--muted) !important;
 }
 
 .finding-stat {
@@ -1514,31 +1565,58 @@ p { margin: 0; }
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 44px;
-  margin-top: 40px;
+  margin-top: 34px;
 }
 
-.tensions p {
-  font-size: 24px;
-  line-height: 1.5;
-  color: var(--ink);
-}
-
-.tensions b {
+.tension b {
   display: block;
   margin-bottom: 4px;
   font-family: var(--font-num);
-  font-size: 18px;
+  font-size: 17px;
   letter-spacing: 0.06em;
   color: var(--blue);
 }
 
-.question {
-  margin-top: auto;
-  font-size: 31px;
-  line-height: 1.4;
+.tension h4 {
+  margin: 0;
+  font-size: 23px;
+  line-height: 1.35;
   font-weight: 800;
+  color: var(--ink);
+}
+
+.tension p {
+  margin-top: 6px;
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.verdict {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.verdict-kicker {
+  flex: 0 0 auto;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
   color: var(--blue);
 }
+
+.verdict p {
+  margin: 0;
+  font-size: 21px;
+  line-height: 1.55;
+  color: var(--body);
+}
+
+.verdict b { color: var(--ink); font-weight: 800; }
 
 /* ---------- Slide 16 ---------- */
 
@@ -1572,6 +1650,24 @@ p { margin: 0; }
   line-height: 1.55;
   color: var(--body);
 }
+
+.rec-meta {
+  margin-top: 12px !important;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 17px !important;
+  line-height: 1.45 !important;
+  color: var(--muted) !important;
+}
+
+.rec-note {
+  margin-top: 22px;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--body);
+}
+
+.rec-note b { color: var(--blue); font-weight: 700; }
 
 /* ---------- References ---------- */
 
