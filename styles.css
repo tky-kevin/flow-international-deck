@@ -1401,7 +1401,7 @@ p { margin: 0; }
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.1em;
-  color: var(--faint);
+  color: var(--blue);
 }
 
 .risk-row h4 {
