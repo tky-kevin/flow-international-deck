@@ -1,7 +1,7 @@
-# 產生的截圖與 PDF，不納入版控（成品資料夾的 PDF 例外，要隨網站上線）
+# 產生的截圖、PDF 與成品資料夾，不納入版控（成品改由 GitHub Release 提供）
 _shots/
 *.pdf
-!成品/*.pdf
+成品/
 
 # 系統檔案
 Thumbs.db
